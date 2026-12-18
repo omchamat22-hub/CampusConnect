@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="CampusConnect — Discover upcoming college workshops, hackathons, cultural fests, and sports events, and register in seconds."
+  />
+  <title>CampusConnect — College Event Discovery &amp; Registration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="CampusConnect Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z" />
+            <path d="M2 17l10 5 10-5" />
+            <path d="M2 12l10 5 10-5" />
+          </svg>
+        </span>
+        <span class="brand-text">Campus<span class="brand-accent">Connect</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#featured">Featured</a>
+        <a href="#events">Explore Events</a>
+        <a href="#register">Register</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="icon-pill-btn"
+          id="navSavedBtn"
+          aria-label="Filter saved favorite events"
+          title="View saved events"
+        >
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+          </svg>
+          <span class="btn-label-hide-sm">Saved</span>
+          <span class="count-badge" id="headerSavedCount">0</span>
+        </button>
+
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-label="Toggle dark and light theme"
+          title="Toggle dark/light mode"
+        >
+          <svg class="icon-sm sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+          <svg class="icon-sm moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+
+        <a href="#register" class="btn btn-primary btn-sm header-cta">Quick Register</a>
+
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobileMenuBtn"
+          aria-expanded="false"
+          aria-controls="mobileNav"
+          aria-label="Open navigation menu"
+        >
+          <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile Navigation" hidden>
+      <div class="container mobile-nav-inner">
+        <a href="#featured" class="mobile-nav-link">Featured Events</a>
+        <a href="#events" class="mobile-nav-link">Explore All Events</a>
+        <a href="#register" class="mobile-nav-link">Event Registration</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-eyebrow">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Spring Semester 2027 • Unified Campus Hub</span>
+          </div>
+          <h1 class="hero-title">
+            Never miss a <span class="text-gradient">campus event</span> again.
+          </h1>
+          <p class="hero-subtitle">
+            No more digging through scattered WhatsApp forwards, hallway posters, and missed announcements. Discover workshops, hackathons, cultural nights, and sports tournaments — and reserve your spot in seconds.
+          </p>
+          <div class="hero-actions">
+            <a href="#events" class="btn btn-primary btn-lg">
+              <span>Explore Upcoming Events</span>
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
+            <a href="#register" class="btn btn-secondary btn-lg">Register Now</a>
+          </div>
+
+          <div class="hero-stats" aria-label="Platform highlights">
+            <div class="stat-item">
+              <strong id="heroEventCount">8</strong>
+              <span>Upcoming Events</span>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-item">
+              <strong>4</strong>
+              <span>Active Tracks</span>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-item">
+              <strong id="heroTotalReg">925</strong>
+              <span>Total Registrations</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Interactive Preview Card -->
+        <aside class="hero-spotlight" aria-label="Upcoming highlights">
+          <div class="spotlight-header">
+            <span class="spotlight-label">Happening Soon</span>
+            <span class="spotlight-pill">Live Spots Open</span>
+          </div>
+          <div class="spotlight-list" id="heroSpotlightList">
+            <!-- Populated by app.js -->
+          </div>
+          <div class="spotlight-footer">
+            <span>Click any event to inspect schedule &amp; register</span>
+            <a href="#events" class="spotlight-link">View all &rarr;</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Featured Events Section -->
+    <section class="section" id="featured">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Spotlight</span>
+            <h2 class="section-title">Featured Campus Events</h2>
+            <p class="section-subtitle">
+              Handpicked flagship hackathons, design labs, and cultural nights filling up fast.
+            </p>
+          </div>
+          <a href="#events" class="btn btn-ghost">See full calendar &rarr;</a>
+        </div>
+
+        <div class="featured-grid" id="featuredGrid">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Event Discovery, Search & Filter Section -->
+    <section class="section section-alt" id="events">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Discover</span>
+            <h2 class="section-title">All Upcoming Events</h2>
+            <p class="section-subtitle">
+              Search by event name or filter by category to find what fits your interests.
+            </p>
+          </div>
+        </div>
+
+        <!-- Search & Filter Controls -->
+        <div class="controls-bar" role="region" aria-label="Search and filter events">
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <label for="searchInput" class="sr-only">Search events by name</label>
+            <input
+              type="search"
+              id="searchInput"
+              class="search-input"
+              placeholder="Search events by name (e.g., HackNova, Figma, Futsal)..."
+              autocomplete="off"
+            />
+            <button
+              type="button"
+              id="clearSearchBtn"
+              class="clear-search-btn"
+              aria-label="Clear search query"
+              hidden
+            >
+              &times;
+            </button>
+          </div>
+
+          <div class="filter-pills" role="group" aria-label="Filter by category">
+            <button type="button" class="filter-pill is-active" data-category="All">All</button>
+            <button type="button" class="filter-pill" data-category="Workshops">Workshops</button>
+            <button type="button" class="filter-pill" data-category="Technical">Technical</button>
+            <button type="button" class="filter-pill" data-category="Cultural">Cultural</button>
+            <button type="button" class="filter-pill" data-category="Sports">Sports</button>
+            <button type="button" class="filter-pill filter-pill-saved" id="savedFilterBtn" aria-pressed="false">
+              <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+              </svg>
+              <span>Saved</span>
+              <span class="pill-count" id="savedFilterCount">0</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="results-meta">
+          <p id="resultsSummary" class="results-summary">Showing 8 of 8 events</p>
+        </div>
+
+        <!-- Events Grid -->
+        <div class="events-grid" id="eventsGrid">
+          <!-- Populated by app.js -->
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState" hidden>
+          <div class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              <line x1="8" y1="11" x2="14" y2="11" />
+            </svg>
+          </div>
+          <h3>No matching events found</h3>
+          <p>Try clearing your search keyword or switching back to all categories.</p>
+          <button type="button" class="btn btn-primary" id="resetFiltersBtn">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Registration Section -->
+    <section class="section" id="register">
+      <div class="container">
+        <div class="register-layout">
+          <!-- Registration Info & Live Activity -->
+          <div class="register-info">
+            <span class="section-kicker">Instant RSVP</span>
+            <h2 class="section-title">Reserve Your Seat</h2>
+            <p class="section-subtitle">
+              One unified form for every club and department event. Select your event, enter your college email, and get an instant digital confirmation pass.
+            </p>
+
+            <ul class="perks-list">
+              <li>
+                <span class="perk-check" aria-hidden="true">&#10003;</span>
+                <span>Instant digital pass ID &amp; live seat reservation</span>
+              </li>
+              <li>
+                <span class="perk-check" aria-hidden="true">&#10003;</span>
+                <span>Automatic schedule &amp; venue confirmation</span>
+              </li>
+              <li>
+                <span class="perk-check" aria-hidden="true">&#10003;</span>
+                <span>Zero external Google Forms or dead links</span>
+              </li>
+            </ul>
+
+            <div class="my-registrations-card" id="myRegistrationsCard" hidden>
+              <div class="my-reg-header">
+                <h3>Your Registered Passes</h3>
+                <span class="count-badge" id="myRegCount">0</span>
+              </div>
+              <ul class="my-reg-list" id="myRegList"></ul>
+            </div>
+          </div>
+
+          <!-- Registration Form Card -->
+          <div class="register-card">
+            <form id="registrationForm" novalidate>
+              <div class="form-header">
+                <h3>Event Registration Form</h3>
+                <p>Fill in your details below to confirm your spot.</p>
+              </div>
+
+              <div class="form-group">
+                <label for="fullName">Full Name <span class="required-mark" aria-hidden="true">*</span></label>
+                <input
+                  type="text"
+                  id="fullName"
+                  name="fullName"
+                  placeholder="e.g., Aarav Sharma"
+                  required
+                  autocomplete="name"
+                />
+                <span class="field-error" id="nameError" role="alert"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="email">College Email <span class="required-mark" aria-hidden="true">*</span></label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="e.g., aarav.sharma@college.edu"
+                  required
+                  autocomplete="email"
+                />
+                <span class="field-error" id="emailError" role="alert"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="eventSelect">Select Event <span class="required-mark" aria-hidden="true">*</span></label>
+                <select id="eventSelect" name="eventId" required>
+                  <option value="">-- Choose an upcoming event --</option>
+                  <!-- Populated by app.js -->
+                </select>
+                <span class="field-error" id="eventError" role="alert"></span>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block btn-lg" id="submitRegBtn">
+                Confirm Registration
+              </button>
+            </form>
+
+            <!-- Confirmation State -->
+            <div class="confirmation-box" id="confirmationBox" hidden tabindex="-1" aria-live="polite">
+              <div class="confirm-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </div>
+              <span class="confirm-badge">Registration Confirmed</span>
+              <h3 id="confirmTitle">You're officially registered!</h3>
+              <p class="confirm-message" id="confirmMessage"></p>
+
+              <dl class="confirm-details">
+                <div>
+                  <dt>Attendee</dt>
+                  <dd id="confirmName"></dd>
+                </div>
+                <div>
+                  <dt>Email</dt>
+                  <dd id="confirmEmail"></dd>
+                </div>
+                <div>
+                  <dt>Event</dt>
+                  <dd id="confirmEvent"></dd>
+                </div>
+                <div>
+                  <dt>When &amp; Where</dt>
+                  <dd id="confirmMeta"></dd>
+                </div>
+                <div>
+                  <dt>Pass ID</dt>
+                  <dd class="pass-code" id="confirmPassId"></dd>
+                </div>
+              </dl>
+
+              <div class="confirm-actions">
+                <button type="button" class="btn btn-primary" id="registerAnotherBtn">
+                  Register for Another Event
+                </button>
+                <button type="button" class="btn btn-secondary" id="viewConfirmedEventBtn">
+                  View Event Details
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-text">Campus<span class="brand-accent">Connect</span></span>
+        <p>Centralized college event discovery &amp; instant registration platform.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#featured">Featured</a>
+        <a href="#events">Explore Events</a>
+        <a href="#register">Register</a>
+        <a href="#top">Back to top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Event Details Modal -->
+  <div class="modal-overlay" id="eventModal" hidden>
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div
+      class="modal-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+      tabindex="-1"
+    >
+      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close event details">
+        &times;
+      </button>
+
+      <div class="modal-banner" id="modalBanner">
+        <span class="category-badge" id="modalCategory"></span>
+        <span class="featured-pill" id="modalFeaturedBadge" hidden>Featured</span>
+      </div>
+
+      <div class="modal-body">
+        <h2 class="modal-title" id="modalTitle"></h2>
+        <p class="modal-organizer" id="modalOrganizer"></p>
+
+        <div class="modal-meta-grid">
+          <div class="meta-chip">
+            <span class="meta-label">Date</span>
+            <strong id="modalDate"></strong>
+          </div>
+          <div class="meta-chip">
+            <span class="meta-label">Time</span>
+            <strong id="modalTime"></strong>
+          </div>
+          <div class="meta-chip">
+            <span class="meta-label">Venue</span>
+            <strong id="modalVenue"></strong>
+          </div>
+          <div class="meta-chip">
+            <span class="meta-label">Registrations</span>
+            <strong id="modalRegCount"></strong>
+          </div>
+        </div>
+
+        <div class="modal-progress-wrap">
+          <div class="progress-track">
+            <div class="progress-fill" id="modalProgressFill"></div>
+          </div>
+          <span class="progress-caption" id="modalCapacityText"></span>
+        </div>
+
+        <div class="modal-section">
+          <h3>About This Event</h3>
+          <p id="modalFullDesc"></p>
+        </div>
+
+        <div class="modal-section">
+          <h3>Highlights &amp; What to Expect</h3>
+          <ul class="highlights-list" id="modalHighlights"></ul>
+        </div>
+
+        <div class="modal-section modal-prereq">
+          <h3>Eligibility &amp; Prerequisites</h3>
+          <p id="modalPrereq"></p>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary modal-fav-btn" id="modalFavBtn">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+            </svg>
+            <span id="modalFavLabel">Save Event</span>
+          </button>
+          <button type="button" class="btn btn-primary" id="modalRegisterBtn">
+            Register for This Event
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="events.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
